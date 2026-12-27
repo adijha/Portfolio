@@ -14,15 +14,36 @@ import interMediumWoff2 from "@fontsource/inter/files/inter-latin-500-normal.wof
 import robotoMonoRegularWoff2 from "@fontsource/roboto-mono/files/roboto-mono-latin-400-normal.woff2?url";
 import { ClientRouter } from "astro:transitions";
 import Navigation from "../shared/Navigation.astro";
+import { SITE } from "../../constants/site";
 
 interface Props {
   title: string;
   description: string;
   image?: string;
   canonicalURL?: string;
+  type?: "website" | "profile" | "article";
+  publishedAt?: Date;
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
 }
 
-const { title, description, image = "/default-og-image.jpg", canonicalURL = Astro.url } = Astro.props;
+const {
+  title,
+  description,
+  image = SITE.defaultImage,
+  canonicalURL = Astro.url,
+  type = "website",
+  publishedAt,
+  noindex = false,
+  schema,
+} = Astro.props;
+
+// Social networks and search engines need a full URL, not a path.
+const imageURL = new URL(image, SITE.url).href;
+
+// "<" is escaped so that text inside the schema can never close the script tag.
+const schemaJSON =
+  schema && JSON.stringify({ "@context": "https://schema.org", ...schema }).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -32,6 +53,8 @@ const { title, description, image = "/default-og-image.jpg", canonicalURL = Astr
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <!-- Preload critical fonts -->
     <link rel="preload" href={interLightWoff2} as="font" type="font/woff2" crossorigin="anonymous" />
@@ -39,19 +62,23 @@ const { title, description, image = "/default-og-image.jpg", canonicalURL = Astr
     <link rel="preload" href={interMediumWoff2} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={robotoMonoRegularWoff2} as="font" type="font/woff2" crossorigin="anonymous" />
 
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:url" content={Astro.url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={imageURL} />
+    {publishedAt && <meta property="article:published_time" content={publishedAt.toISOString()} />}
 
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={Astro.url} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={image} />
+    <meta property="twitter:image" content={imageURL} />
+
+    {schemaJSON && <script is:inline type="application/ld+json" set:html={schemaJSON} />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />

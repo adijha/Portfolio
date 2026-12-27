@@ -5,6 +5,8 @@ import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../components/layout/BaseLayout.astro";
 import ContentList from "../components/shared/ContentList.astro";
 import Container from "../components/ui/Container.astro";
+import { PERSON, personRef, personSchema } from "../constants/person";
+import { SITE } from "../constants/site";
 
 const siteConfig = await getEntry("site", "home");
 if (!siteConfig) {
@@ -44,23 +46,58 @@ const projects = await getCollection("projects");
 const featuredProjects = projects
   .filter((project: CollectionEntry<"projects">) => project.data.featured)
   .slice(0, 3);
+
+const schema = {
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: `${SITE.url}/`,
+      name: SITE.name,
+      publisher: { "@id": personRef["@id"] },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE.url}/#profile`,
+      url: `${SITE.url}/`,
+      name: SITE.name,
+      isPartOf: { "@id": `${SITE.url}/#website` },
+      mainEntity: personSchema,
+    },
+  ],
+};
 ---
 
-<BaseLayout title={`${site.name} - Portfolio`} description={site.introduction}>
+<BaseLayout
+  title={`${PERSON.name} (${PERSON.shortName}) | Software Engineer at Deel, Founder of MagicSell.ai`}
+  description="Aditya Kumar Jha (Adi Jha) is a software engineer at Deel and the founder of MagicSell.ai. Previously at JioHotstar and Razorpay."
+  type="profile"
+  {schema}
+>
   <Container>
     <section class="hero">
+      <img
+        class="photo"
+        src={PERSON.photo}
+        srcset={`${PERSON.photoSmall} 192w, ${PERSON.photo} 1200w`}
+        sizes="96px"
+        alt={PERSON.name}
+        width="96"
+        height="96"
+      />
       <h1>{site.name}</h1>
       <p class="subtitle">{site.title}</p>
+      <p class="introduction">{PERSON.bio}</p>
       <p class="introduction">{site.introduction}</p>
       {
         site.socialLinks && (
           <div class="social-links">
             {site.socialLinks.map(({ platform, url }) => (
-              <a href={url} target="_blank" rel="noopener noreferrer">
+              <a href={url} target="_blank" rel="me noopener noreferrer">
                 {platform}
               </a>
             ))}
-            <a href="/blog">Blog</a>
+            <a href="/blog/">Blog</a>
           </div>
         )
       }
@@ -120,14 +157,14 @@ const featuredProjects = projects
     <section class="section">
       <div class="section-header">
         <h2>{site.sections.blog.title}</h2>
-        <a href="/blog">{site.sections.blog.viewAllText}</a>
+        <a href="/blog/">{site.sections.blog.viewAllText}</a>
       </div>
       <ContentList>
         {
           latestPosts.map((post) => (
             <article>
               <div class="title-row">
-                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                <a href={`/blog/${post.id}/`}>{post.data.title}</a>
                 {post.data.publishedAt && (
                   <time datetime={post.data.publishedAt.toISOString()}>
                     {formatDate(post.data.publishedAt)}
@@ -210,6 +247,15 @@ const featuredProjects = projects
 
   .hero {
     padding: 2rem 0;
+  }
+
+  .photo {
+    display: block;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
   }
 
   .introduction {

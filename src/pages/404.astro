@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import BaseHero from "../components/shared/BaseHero.astro";
+import Container from "../components/ui/Container.astro";
+---
+
+<BaseLayout title="Page not found | Aditya Kumar Jha" description="This page doesn't exist." noindex>
+  <Container>
+    <BaseHero title="Page not found" description="This page doesn't exist, or it has moved." />
+    <p><a href="/">Go to the homepage</a></p>
+    <p><a href="/blog/">Read the blog</a></p>
+  </Container>
+</BaseLayout>
