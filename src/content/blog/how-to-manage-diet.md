@@ -2,6 +2,7 @@
 title: "Why and how to manage diet"
 description: "No meal plans. Just 4 rules — protein, calories, eating out — with what I actually eat as a busy engineer training for Hyrox."
 publishedAt: 2026-06-13
+topic: fitness
 draft: false
 ---
 

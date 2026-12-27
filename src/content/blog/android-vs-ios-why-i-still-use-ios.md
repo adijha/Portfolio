@@ -2,6 +2,7 @@
 title: "Why Android > iOS, but I still use iOS"
 description: "Android wins on paper. iOS wins in practice — especially for developers. Here's my honest breakdown after seriously using both."
 publishedAt: 2026-06-13
+topic: career
 draft: false
 ---
 

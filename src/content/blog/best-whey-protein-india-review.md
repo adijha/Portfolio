@@ -2,6 +2,7 @@
 title: "Whey protein ranking — honest review"
 description: "An honest ranking of the whey proteins I've tried — taste, mixability, price per gram — with the best budget and best taste picks."
 publishedAt: 2026-06-13
+topic: fitness
 draft: false
 ---
 

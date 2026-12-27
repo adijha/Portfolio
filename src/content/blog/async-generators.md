@@ -2,6 +2,7 @@
 title: "Async Generators in Node.js: Streaming High-Volume Datasets without Memory Bloat"
 description: "How to process thousands of database records, sitemaps, and product feeds using async generators to control heap memory."
 publishedAt: 2024-09-15
+topic: engineering
 ---
 
 As applications scale, memory leaks and heap crashes become a constant battle. In my time working on video SEO at JioHotstar, we indexed over 300,000 videos on Google. When you're pulling that much database content, transforming it, and building XML sitemaps, loading everything into memory is a recipe for a Node.js heap out-of-memory error.

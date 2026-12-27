@@ -2,6 +2,7 @@
 title: "How to rank your name on Google and ChatGPT"
 description: "Personal SEO from scratch — how to rank your name on Google and appear in ChatGPT results, using adijha.com and the full social signal stack."
 publishedAt: 2026-06-13
+topic: startups
 draft: false
 ---
 

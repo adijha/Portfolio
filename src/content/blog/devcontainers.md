@@ -2,6 +2,7 @@
 title: "DevContainers: Standardizing Context Switches Across Go, Node, and Java"
 description: "How to use DevContainers to eliminate setup friction when switching between microservices and disparate tech stacks."
 publishedAt: 2024-09-16
+topic: engineering
 ---
 
 Throughout my career, I’ve had to jump across very different technical ecosystems. At Mojito Labs, I was building React and Node.js apps for Shopify. At Razorpay, my focus shifted to high-reliability payment systems built with GoLang and React. At JioHotstar, we scaled Spring Boot Java services and Progressive Web Apps. Now at Deel, the full-stack landscape requires constant context-switching between backend services and frontend apps.

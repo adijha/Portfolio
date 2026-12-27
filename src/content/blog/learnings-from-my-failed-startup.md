@@ -2,6 +2,7 @@
 title: "Learnings from my failed startup"
 description: "Raw lessons from building MagicSell.ai — what went wrong, what I'd validate first, and what I'd tell any first-time founder before they start."
 publishedAt: 2026-06-13
+topic: startups
 draft: false
 ---
 

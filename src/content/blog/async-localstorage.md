@@ -2,6 +2,7 @@
 title: "Structured Node.js Logging: Tracing Requests with AsyncLocalStorage"
 description: "How to automatically bind correlation IDs to async execution paths in Winston/Pino logs without polluting your codebase."
 publishedAt: 2024-09-10
+topic: engineering
 ---
 
 In distributed architectures—like the high-volume payment layers at Razorpay or core global employment platforms at Deel—logs are useless if they aren't traceable. When a checkout transaction fails or a web-hook times out, you can't just look at isolated errors. You need the complete request lifecycle: from the incoming HTTP route, through multiple databases queries, down to outbound API calls.

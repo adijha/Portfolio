@@ -1,0 +1,55 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const COUNT = 3;
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime() || a.id.localeCompare(b.id),
+);
+
+// Take the next posts in the same topic, wrapping round, so that every post gets linked to.
+const topic = posts.filter(({ data }) => data.topic === post.data.topic);
+const start = topic.findIndex(({ id }) => id === post.id);
+const related = [...topic.slice(start + 1), ...topic.slice(0, Math.max(start, 0))].slice(0, COUNT);
+---
+
+{
+  related.length > 0 && (
+    <nav class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Read next</h2>
+      <ul>
+        {related.map(({ id, data }) => (
+          <li>
+            <a href={`/blog/${id}/`}>{data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .related {
+    margin-top: 3rem;
+  }
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.7;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    margin: 0.5rem 0;
+  }
+</style>

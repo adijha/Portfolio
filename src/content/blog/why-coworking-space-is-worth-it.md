@@ -2,6 +2,7 @@
 title: "Why a costly co-working space membership is worth it"
 description: "Working from home kills focus for most people. Here's the cost-output case for a co-working membership and what to look for."
 publishedAt: 2026-06-13
+topic: career
 draft: false
 ---
 

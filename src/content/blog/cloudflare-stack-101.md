@@ -2,6 +2,7 @@
 title: "Cloudflare stack 101"
 description: "A practical guide to the full Cloudflare developer stack — what each product does, when to use it, and my real setup for running MagicSell.ai."
 publishedAt: 2026-06-13
+topic: engineering
 draft: false
 ---
 

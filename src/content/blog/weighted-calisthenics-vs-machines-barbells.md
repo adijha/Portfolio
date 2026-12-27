@@ -2,6 +2,7 @@
 title: "Why weighted calisthenics is better than machines and barbells"
 description: "After 2 years on barbells, I switched to weighted calisthenics. Here's why — joint health, range of motion, athleticism — and what I'd recommend for most people."
 publishedAt: 2026-06-13
+topic: fitness
 draft: false
 ---
 

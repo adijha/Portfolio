@@ -2,6 +2,7 @@
 title: "Why not to start with tech — start with distribution"
 description: "Most engineer-founders build first, then search for users. That's backwards. Here's how to get distribution before you write your first line of code."
 publishedAt: 2026-06-13
+topic: startups
 draft: false
 ---
 

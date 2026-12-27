@@ -2,6 +2,7 @@
 title: "35 Things That Make Me Delete an App"
 description: "35 app UX red flags, ranked by the things that make people instantly lose trust—and a prompt to help your AI coding agent avoid them."
 publishedAt: 2026-07-31
+topic: engineering
 draft: false
 ---
 
