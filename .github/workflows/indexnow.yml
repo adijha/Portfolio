@@ -1,0 +1,30 @@
+name: Tell search engines about changes
+
+# Sends every URL in the sitemap to IndexNow (Bing and others) after a deploy.
+on:
+  push:
+    branches: [master]
+    paths: ["src/**", "public/**"]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    env:
+      # Public by design: it only proves that we control adijha.com.
+      KEY: ec6bee5fa293862b0fe55a85502acb82
+    steps:
+      - name: Wait for Cloudflare Pages to deploy
+        if: github.event_name == 'push'
+        run: sleep 180
+
+      - name: Send the sitemap URLs
+        run: |
+          curl -fsS https://adijha.com/sitemap-0.xml \
+            | grep -oE '<loc>[^<]+' | sed 's/<loc>//' \
+            | jq -Rn --arg key "$KEY" '{host: "adijha.com", key: $key, urlList: [inputs]}' \
+            | curl -fsS -X POST https://api.indexnow.org/indexnow \
+                -H 'Content-Type: application/json; charset=utf-8' --data-binary @- \
+                -w 'IndexNow answered %{http_code}\n'

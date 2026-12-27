@@ -10,6 +10,7 @@ const blog = defineCollection({
         title: z.string(),
         description: z.string(),
         publishedAt: z.coerce.date(),
+        topic: z.enum(["engineering", "startups", "career", "fitness"]).default("engineering"),
         draft: z.boolean().optional().default(false),
     })
 });

@@ -1,0 +1,150 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import Container from "../components/ui/Container.astro";
+import { PERSON, personRef } from "../constants/person";
+import { SITE } from "../constants/site";
+
+const jobs = (await getCollection("experience")).sort(
+  (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime(),
+);
+
+const formatMonth = (date?: Date) =>
+  date?.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+
+const description =
+  "Who is Aditya Kumar Jha (Adi Jha)? A software engineer at Deel and founder of MagicSell.ai, previously at JioHotstar and Razorpay. Work, writing and official profiles.";
+
+const schema = {
+  "@type": "AboutPage",
+  "@id": `${SITE.url}/about/#about`,
+  url: `${SITE.url}/about/`,
+  name: `About ${PERSON.name}`,
+  description,
+  inLanguage: "en",
+  isPartOf: { "@id": `${SITE.url}/#website` },
+  mainEntity: personRef,
+};
+---
+
+<BaseLayout title={`About ${PERSON.name} (${PERSON.shortName})`} {description} type="profile" {schema}>
+  <Container>
+    <article class="about">
+      <img
+        src={PERSON.photo}
+        srcset={`${PERSON.photoSmall} 192w, ${PERSON.photo} 1200w`}
+        sizes="96px"
+        alt={PERSON.name}
+        width="96"
+        height="96"
+      />
+      <h1>About {PERSON.name}</h1>
+      <p>{PERSON.bio}</p>
+
+      <h2>Quick facts</h2>
+      <dl>
+        <div><dt>Full name</dt><dd>Aditya Kumar Jha</dd></div>
+        <div><dt>Also known as</dt><dd>Aditya Jha, Adi Jha</dd></div>
+        <div><dt>Job</dt><dd>Software Engineer at Deel</dd></div>
+        <div><dt>Startup</dt><dd>Founder of <a href="https://magicsell.ai">MagicSell.ai</a></dd></div>
+        <div><dt>Previously</dt><dd>JioHotstar, Razorpay, Mojito Labs</dd></div>
+        <div><dt>Studied</dt><dd>Computer Science, Jaipur National University</dd></div>
+        <div><dt>From</dt><dd>Nepal</dd></div>
+        <div><dt>Based in</dt><dd>Bengaluru, India</dd></div>
+        <div><dt>Website</dt><dd><a href="/">adijha.com</a></dd></div>
+      </dl>
+
+      <h2>What does Aditya Kumar Jha do?</h2>
+      <p>
+        He is a full-stack and backend engineer at Deel. Before that he worked on ads, acquisition and video SEO
+        at JioHotstar, where the work got more than 300,000 videos indexed on Google. At Razorpay he worked on
+        payment methods in React and Go.
+      </p>
+      <ul>
+        {
+          jobs.map(({ data }) => (
+            <li>
+              {data.title}, {formatMonth(data.startDate)} to {data.current ? "present" : formatMonth(data.endDate)}
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>What is MagicSell.ai?</h2>
+      <p>
+        MagicSell.ai is an AI upselling and cross-selling app for Shopify stores, founded by Aditya Kumar Jha. He
+        has written openly about <a href="/blog/learnings-from-my-failed-startup/">what went wrong the first time</a>
+        and <a href="/blog/unwanted-cofounder-magicsell/">parting ways with a co-founder</a>.
+      </p>
+
+      <h2>What does he write about?</h2>
+      <p>
+        Software engineering, building startups, distribution and fitness. Good places to start are
+        <a href="/blog/i-reverse-engineered-blinkit/">reverse engineering the Blinkit app</a>,
+        <a href="/blog/things-that-make-me-delete-an-app/">35 things that make him delete an app</a> and
+        <a href="/blog/how-to-build-a-shopify-app/">how to build a Shopify app</a>. All posts are on
+        <a href="/blog/">the blog</a>.
+      </p>
+
+      <h2>Is this the right Aditya Kumar Jha?</h2>
+      <p>
+        Many people share this name. This site belongs to the Aditya Kumar Jha who works at Deel and founded
+        MagicSell.ai. These are his official profiles:
+      </p>
+      <ul>
+        {
+          Object.entries(PERSON.links).map(([platform, url]) => (
+            <li>
+              <a href={url} target="_blank" rel="me noopener noreferrer">
+                {platform}: {url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>How to contact him</h2>
+      <p>Email <a href="mailto:mail@adijha.com">mail@adijha.com</a>.</p>
+    </article>
+  </Container>
+</BaseLayout>
+
+<style>
+  .about {
+    padding-top: 2rem;
+  }
+
+  img {
+    display: block;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    margin-top: 2.5rem;
+  }
+
+  dl div {
+    display: flex;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  dt {
+    width: 7.5rem;
+    flex-shrink: 0;
+    color: var(--text-muted);
+  }
+
+  ul {
+    padding-left: 1.25rem;
+  }
+
+  li {
+    margin: 0.5rem 0;
+  }
+</style>

@@ -2,6 +2,7 @@
 title: "How to set up domain, email, analytics, CMS, and blog"
 description: "The exact setup I use for adijha.com — Cloudflare for domain, Resend for email, Plausible for analytics, and Astro for blogging. Step by step."
 publishedAt: 2026-06-13
+topic: startups
 draft: false
 ---
 

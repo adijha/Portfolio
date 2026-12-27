@@ -2,6 +2,7 @@
 title: "What to keep in mind before making your app live"
 description: "What to check before launching your app — security, monitoring, legal basics, and performance. The checklist I wish I had before launching MagicSell.ai."
 publishedAt: 2026-06-13
+topic: engineering
 draft: false
 ---
 

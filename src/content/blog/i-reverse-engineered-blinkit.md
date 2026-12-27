@@ -2,6 +2,7 @@
 title: "I Reverse Engineered Blinkit. Here Is What the App Reads From Your Phone."
 description: "I decompiled Blinkit's Android app and read the code. It sends your Wi-Fi name with your location, checks for 22 specific apps, grades your battery on API requests, and has a spin wheel whose result comes from the server."
 publishedAt: 2026-11-25
+topic: engineering
 draft: false
 ---
 

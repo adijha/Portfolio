@@ -2,6 +2,7 @@
 title: "How to validate your product before building"
 description: "The exact validation playbook — fake door tests, landing pages, customer conversations — with MagicSell.ai as the real case study."
 publishedAt: 2026-06-13
+topic: startups
 draft: false
 ---
 

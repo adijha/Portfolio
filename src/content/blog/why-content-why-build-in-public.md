@@ -2,6 +2,7 @@
 title: "Why content? Why build in public?"
 description: "Why I started writing, how it changed MagicSell's distribution, and how to start building in public even with zero audience."
 publishedAt: 2026-06-13
+topic: startups
 draft: false
 ---
 

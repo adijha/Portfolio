@@ -1,7 +1,8 @@
 ---
 title: "AI vs Machine Learning for software engineers — where to go"
-description: "What 'learn AI' actually means for a working software engineer — LLM APIs, fine-tuning, ML basics — and where to spend your time in 2025."
+description: "What 'learn AI' actually means for a working software engineer — LLM APIs, fine-tuning, ML basics — and where to spend your time."
 publishedAt: 2026-06-13
+topic: engineering
 draft: false
 ---
 

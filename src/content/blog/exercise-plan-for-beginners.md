@@ -2,6 +2,7 @@
 title: "Exercise plan for beginners"
 description: "A beginner gym plan that actually works — 3-day full body, weekly progression, and what to track — from someone who started from scratch."
 publishedAt: 2026-06-13
+topic: fitness
 draft: false
 ---
 

@@ -2,6 +2,7 @@
 title: "Everything about fiber"
 description: "What fiber actually does, how much you need, and the best sources. The most underrated thing in fitness and nutrition."
 publishedAt: 2026-06-13
+topic: fitness
 draft: false
 ---
 

@@ -2,6 +2,7 @@
 title: "Why Code is No Longer Enough: The Engineer’s Guide to Building Distribution"
 description: "Why technical execution is no longer a unique competitive advantage in the AI era, and how developers can build distribution channels by building in public."
 publishedAt: 2026-06-08
+topic: startups
 ---
 
 I am an engineer who isn't bound by a single technology; I build UI, backend, and everything in between. Throughout my career—whether scaling SEO pages to index over 300,000 videos at JioHotstar, enhancing backend payment reliability in GoLang at Razorpay, or crafting Shopify applications at Mojito Labs—I’ve realized a harsh truth about our industry.

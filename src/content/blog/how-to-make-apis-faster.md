@@ -2,6 +2,7 @@
 title: "How to make APIs faster"
 description: "Slow APIs are almost always fixable. Here's the exact checklist I run — from N+1 queries to caching — with real before/after numbers."
 publishedAt: 2026-06-13
+topic: engineering
 draft: false
 ---
 

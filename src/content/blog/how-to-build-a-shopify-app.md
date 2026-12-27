@@ -2,6 +2,7 @@
 title: "How to build a Shopify app"
 description: "A production-level guide to building a Shopify app — OAuth, Polaris, webhooks, billing, and app review — from the builder of MagicSell.ai."
 publishedAt: 2026-06-13
+topic: engineering
 draft: false
 ---
 

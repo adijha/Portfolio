@@ -2,6 +2,7 @@
 title: "How to get cloud credits"
 description: "A complete guide to Microsoft for Startups, Google for Startups, Cloudflare, and more — with the exact application approach that worked for MagicSell.ai."
 publishedAt: 2026-06-13
+topic: startups
 draft: false
 ---
 

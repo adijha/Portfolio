@@ -2,6 +2,7 @@
 title: "Story of the unwanted co-founder — MagicSell.ai"
 description: "An honest story about a co-founder mismatch — how it happened, how it hurt MagicSell, and how I eventually had the conversation I'd been avoiding."
 publishedAt: 2026-06-13
+topic: startups
 draft: false
 ---
 

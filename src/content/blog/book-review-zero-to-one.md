@@ -2,6 +2,7 @@
 title: "Book review — Zero to One by Peter Thiel"
 description: "My review of Zero to One — the 3 ideas worth keeping, who it's actually for, and what I applied after reading it."
 publishedAt: 2026-06-13
+topic: startups
 draft: false
 ---
 

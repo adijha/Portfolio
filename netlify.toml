@@ -1,0 +1,26 @@
+# The live site runs on Cloudflare Pages. The old Netlify project (adijha.netlify.app)
+# only sends visitors and search engines to adijha.com.
+[build]
+  command = "mkdir -p netlify-redirect && echo 'Moved to https://adijha.com' > netlify-redirect/index.html"
+  publish = "netlify-redirect"
+
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+[[redirects]]
+  from = "/about"
+  to = "https://adijha.com/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/*"
+  to = "https://adijha.com/blog/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "https://adijha.com/"
+  status = 301
+  force = true

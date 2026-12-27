@@ -2,6 +2,7 @@
 title: "Why choose Mac over Windows — even financing it is worth it"
 description: "Not just vibes — an ROI breakdown of Mac vs Windows for developers: terminal access, build times, battery, resale value, and the real cost math."
 publishedAt: 2026-06-13
+topic: career
 draft: false
 ---
 

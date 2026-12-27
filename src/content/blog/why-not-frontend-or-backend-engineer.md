@@ -2,6 +2,7 @@
 title: "Why not to be a frontend or backend engineer"
 description: "The case for going full-stack — what specialisation costs you over time and how to make the shift based on 6+ years across Razorpay, Deel, and MagicSell."
 publishedAt: 2026-06-13
+topic: career
 draft: false
 ---
 

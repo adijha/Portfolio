@@ -13,6 +13,7 @@ export const PERSON = {
         LinkedIn: "https://www.linkedin.com/in/adijha07/",
         GitHub: "https://github.com/adijha",
         X: "https://x.com/adijha07",
+        Instagram: "https://www.instagram.com/adityajha_builds/",
     },
 } as const;
 
@@ -21,7 +22,7 @@ export const personSchema = {
     "@type": "Person",
     "@id": PERSON_ID,
     name: PERSON.name,
-    alternateName: ["Aditya Jha", PERSON.shortName, "adijha", "adijha07"],
+    alternateName: ["Aditya Jha", PERSON.shortName, "adijha", "adijha07", "adityajha_builds"],
     url: `${SITE.url}/`,
     image: `${SITE.url}${PERSON.photo}`,
     description: PERSON.bio,
@@ -31,11 +32,17 @@ export const personSchema = {
         name: "Deel",
         url: "https://www.deel.com/",
     },
+    alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Jaipur National University",
+    },
+    homeLocation: { "@type": "Place", name: "Bengaluru, India" },
+    knowsAbout: ["Full-stack development", "Backend engineering", "Payment systems", "Shopify apps", "Video SEO"],
+    subjectOf: { "@type": "AboutPage", "@id": `${SITE.url}/about/#about`, url: `${SITE.url}/about/` },
     sameAs: [
         ...Object.values(PERSON.links),
         "https://huggingface.co/adijha",
         "https://www.instagram.com/adijha07/",
-        "https://www.instagram.com/adijha_builds/",
     ],
 };
 

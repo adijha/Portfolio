@@ -12,7 +12,7 @@ import { PERSON } from "../../constants/person";
     decoding="async"
   />
   <div>
-    <p class="author-name"><a href="/" rel="author">{PERSON.name}</a></p>
+    <p class="author-name"><a href="/about/" rel="author">{PERSON.name}</a></p>
     <p class="author-tagline">{PERSON.tagline}</p>
     <p class="author-links">
       {
@@ -59,7 +59,8 @@ import { PERSON } from "../../constants/person";
 
   .author-links {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
     margin-top: 0.5rem;
   }
 </style>

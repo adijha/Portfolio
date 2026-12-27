@@ -2,6 +2,7 @@
 title: "Why not to play sports — lift weights instead"
 description: "Sports are fun. They're also inconsistent and injury-prone. Here's the case for lifting first — and when sport actually makes sense alongside it."
 publishedAt: 2026-06-13
+topic: fitness
 draft: false
 ---
 

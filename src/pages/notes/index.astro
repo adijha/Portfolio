@@ -18,7 +18,7 @@ const categories = [...new Set(notes.map((note: Note) => note.data.category))];
 const sortedNotes = notes.sort((a: Note, b: Note) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
 ---
 
-<BaseLayout title="Notes" description="Short-form thoughts and learnings">
+<BaseLayout title="Notes" description="Short-form thoughts and learnings" noindex>
   <Container>
     <BaseHero title="Notes" description="Short-form thoughts and learnings" />
 

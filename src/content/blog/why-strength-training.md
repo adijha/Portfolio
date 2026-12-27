@@ -2,6 +2,7 @@
 title: "Why strength training over every other exercise"
 description: "The real case for strength training — metabolic health, mental clarity, injury prevention — and my routine as a full-time engineer training for Hyrox."
 publishedAt: 2026-06-13
+topic: fitness
 draft: false
 ---
 
