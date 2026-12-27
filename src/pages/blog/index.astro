@@ -5,24 +5,37 @@ import BaseHero from "../../components/shared/BaseHero.astro";
 import ArticleCard from "../../components/ui/ArticleCard.astro";
 import Container from "../../components/ui/Container.astro";
 import ContentList from "../../components/shared/ContentList.astro";
+import { personRef } from "../../constants/person";
+import { SITE } from "../../constants/site";
 
 const posts = await getCollection("blog", ({ data }) => {
   return import.meta.env.PROD ? !data.draft : true;
 });
 
 const sortedPosts = posts.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+
+const description =
+  "Posts by Aditya Kumar Jha on software engineering, building startups, distribution and fitness.";
+const schema = {
+  "@type": "Blog",
+  "@id": `${SITE.url}/blog/#blog`,
+  url: `${SITE.url}/blog/`,
+  name: "Aditya Kumar Jha's blog",
+  description,
+  author: personRef,
+};
 ---
 
-<BaseLayout title="Blog" description="Read my latest blog posts">
+<BaseLayout title="Blog | Aditya Kumar Jha" {description} {schema}>
   <Container>
-    <BaseHero title="Blog" description="Read my latest blog posts" />
+    <BaseHero title="Blog" {description} />
     <ContentList>
       {
         sortedPosts.map((post) => (
           <ArticleCard
             title={post.data.title}
             description={post.data.description}
-            url={`/blog/${post.id}`}
+            url={`/blog/${post.id}/`}
             date={post.data.publishedAt}
           />
         ))

@@ -1,0 +1,65 @@
+---
+import { PERSON } from "../../constants/person";
+---
+
+<aside class="author-box" aria-label="About the author">
+  <img
+    src={PERSON.photoSmall}
+    alt={PERSON.name}
+    width="56"
+    height="56"
+    loading="lazy"
+    decoding="async"
+  />
+  <div>
+    <p class="author-name"><a href="/" rel="author">{PERSON.name}</a></p>
+    <p class="author-tagline">{PERSON.tagline}</p>
+    <p class="author-links">
+      {
+        Object.entries(PERSON.links).map(([platform, url]) => (
+          <a href={url} target="_blank" rel="me noopener noreferrer">
+            {platform}
+          </a>
+        ))
+      }
+    </p>
+  </div>
+</aside>
+
+<style>
+  .author-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .author-name {
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .author-tagline {
+    color: var(--text-muted);
+  }
+
+  .author-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+</style>
